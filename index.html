@@ -5,6 +5,16 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>GestorOS — Sistema Interno de Ordens de Serviço</title>
 
+  <!-- Configuração PWA (PNG) -->
+  <link rel="manifest" href="./manifest.json" />
+  <meta name="theme-color" content="#2563eb" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="GestorOS" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png" />
+  <link rel="apple-touch-icon" sizes="192x192" href="./icon-192.png" />
+
   <!-- Google Fonts: Inter -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -263,12 +273,10 @@
         overflow: visible !important;
       }
 
-      /* Oculta completamente tudo no body, exceto a área de impressão */
       body > *:not(#printArea) {
         display: none !important;
       }
 
-      /* Exibe apenas o #printArea em fluxo normal (evita duplicação em páginas) */
       #printArea {
         display: block !important;
         position: static !important;
@@ -295,7 +303,7 @@
       position: fixed;
       left: -9999px;
       top: 0;
-      width: 794px; /* Largura A4 em 96dpi */
+      width: 794px;
       background: #ffffff;
       color: #000000;
       z-index: -1;
@@ -304,20 +312,14 @@
 </head>
 <body class="min-h-screen flex flex-col md:flex-row overflow-x-hidden">
 
-  <!-- ========================================================================
-       ÁREA EXCLUSIVA PARA IMPRESSÃO / PDF DA ORDEM DE SERVIÇO
-       ======================================================================== -->
+  <!-- ÁREA EXCLUSIVA PARA IMPRESSÃO / PDF DA ORDEM DE SERVIÇO -->
   <div id="printArea" class="hidden"></div>
   <div id="pdfRenderStaging" aria-hidden="true"></div>
 
-  <!-- ========================================================================
-       CONTAINER DE NOTIFICAÇÕES (TOASTS)
-       ======================================================================== -->
+  <!-- CONTAINER DE NOTIFICAÇÕES (TOASTS) -->
   <div id="toastContainer" class="fixed top-4 right-4 z-[100] flex flex-col gap-2 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
 
-  <!-- ========================================================================
-       MODAL DE CONFIRMAÇÃO CUSTOMIZADO (SUBSTITUI confirm() NATIVO)
-       ======================================================================== -->
+  <!-- MODAL DE CONFIRMAÇÃO CUSTOMIZADO -->
   <div id="confirmDialog" class="fixed inset-0 z-[90] hidden items-center justify-center bg-black/60 backdrop-blur-xs p-4">
     <div class="app-surface border rounded-2xl max-w-md w-full p-6 shadow-2xl animate-fade-in">
       <div class="flex items-start gap-3">
@@ -340,9 +342,7 @@
     </div>
   </div>
 
-  <!-- ========================================================================
-       BARRA SUPERIOR MOBILE
-       ======================================================================== -->
+  <!-- BARRA SUPERIOR MOBILE -->
   <header class="md:hidden app-sidebar px-4 py-3 flex items-center justify-between sticky top-0 z-30 shadow-md">
     <div class="flex items-center gap-2.5">
       <div class="w-9 h-9 rounded-xl btn-primary flex items-center justify-center font-bold shadow">
@@ -358,13 +358,10 @@
     </button>
   </header>
 
-  <!-- ========================================================================
-       MENU LATERAL (SIDEBAR)
-       ======================================================================== -->
+  <!-- MENU LATERAL (SIDEBAR) -->
   <div id="sidebarBackdrop" class="fixed inset-0 bg-black/50 z-30 hidden md:hidden"></div>
   <aside id="sidebar" class="app-sidebar fixed md:sticky top-0 left-0 h-screen w-64 shrink-0 z-40 transform -translate-x-full md:translate-x-0 transition-transform duration-200 flex flex-col justify-between p-4 shadow-xl">
     <div>
-      <!-- Logo / Cabeçalho Sidebar -->
       <div class="flex items-center justify-between px-2 py-3 mb-6 border-b border-white/10">
         <div class="flex items-center gap-3">
           <div class="w-10 h-10 rounded-xl btn-primary flex items-center justify-center shadow-md">
@@ -380,7 +377,6 @@
         </button>
       </div>
 
-      <!-- Navegação Principal (6 Abas) -->
       <nav class="space-y-1.5" id="mainNav">
         <button type="button" data-tab="ordens" class="sidebar-link active w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-medium">
           <span class="flex items-center gap-3">
@@ -436,23 +432,18 @@
       </nav>
     </div>
 
-    <!-- Rodapé Status de Armazenamento / Supabase -->
     <div class="pt-4 border-t border-white/10 text-xs space-y-2">
       <div id="syncStatusIndicator" class="flex items-center gap-2 px-2.5 py-2 rounded-xl bg-white/5">
         <span id="syncDot" class="w-2.5 h-2.5 rounded-full bg-emerald-400 shrink-0"></span>
-        <span id="syncLabel" class="truncate opacity-85">Armazenamento Local Ativo</span>
+        <span id="syncLabel" class="truncate opacity-85">Supabase Embutido Ativo</span>
       </div>
     </div>
   </aside>
 
-  <!-- ========================================================================
-       CONTEÚDO PRINCIPAL
-       ======================================================================== -->
+  <!-- CONTEÚDO PRINCIPAL -->
   <main class="flex-1 min-w-0 p-4 sm:p-6 lg:p-8 pb-24 max-w-7xl mx-auto w-full">
 
-    <!-- ======================================================================
-         ABA 1: ORDENS DE SERVIÇO
-         ====================================================================== -->
+    <!-- ABA 1: ORDENS DE SERVIÇO -->
     <section id="tab-ordens" class="tab-section space-y-6">
       <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
@@ -460,14 +451,12 @@
           <p class="text-sm app-text-muted">Gerencie orçamentos, execuções em andamento e histórico finalizado.</p>
         </div>
 
-        <!-- Barra de Busca de OS -->
         <div class="relative w-full sm:w-80">
           <i data-lucide="search" class="w-4 h-4 app-text-muted absolute left-3 top-1/2 -translate-y-1/2"></i>
           <input type="text" id="searchOS" placeholder="Buscar por #OS, cliente ou equipamento..." class="app-input pl-9" />
         </div>
       </div>
 
-      <!-- 3 Sub-abas (Etapas): Orçamento | Em execução | Histórico -->
       <div class="app-surface border rounded-2xl p-1.5 grid grid-cols-3 gap-1.5">
         <button type="button" data-os-stage="orcamento" class="os-stage-btn btn-primary py-2.5 px-3 rounded-xl text-xs sm:text-sm font-semibold flex items-center justify-center gap-2 transition">
           <i data-lucide="file-spreadsheet" class="w-4 h-4 hidden sm:inline"></i>
@@ -488,19 +477,15 @@
         </button>
       </div>
 
-      <!-- Grid / Lista de Ordens de Serviço -->
       <div id="osListContainer" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4"></div>
 
-      <!-- Botão Flutuante '+' no canto inferior direito -->
       <button id="btnAddOS" type="button" title="Nova Ordem de Serviço"
         class="btn-primary fixed bottom-6 right-6 z-20 w-14 h-14 rounded-full shadow-xl hover:scale-105 active:scale-95 flex items-center justify-center transition-transform">
         <i data-lucide="plus" class="w-7 h-7"></i>
       </button>
     </section>
 
-    <!-- ======================================================================
-         ABA 2: CLIENTES (Ordem Alfabética A-Z)
-         ====================================================================== -->
+    <!-- ABA 2: CLIENTES -->
     <section id="tab-clientes" class="tab-section hidden space-y-6">
       <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
@@ -515,16 +500,13 @@
 
       <div id="clientesListContainer" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
 
-      <!-- Botão Flutuante '+' -->
       <button id="btnAddCliente" type="button" title="Novo Cliente"
         class="btn-primary fixed bottom-6 right-6 z-20 w-14 h-14 rounded-full shadow-xl hover:scale-105 active:scale-95 flex items-center justify-center transition-transform">
         <i data-lucide="plus" class="w-7 h-7"></i>
       </button>
     </section>
 
-    <!-- ======================================================================
-         ABA 3: PRODUTOS (Ordem Alfabética A-Z)
-         ====================================================================== -->
+    <!-- ABA 3: PRODUTOS -->
     <section id="tab-produtos" class="tab-section hidden space-y-6">
       <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
@@ -539,16 +521,13 @@
 
       <div id="produtosListContainer" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
 
-      <!-- Botão Flutuante '+' -->
       <button id="btnAddProduto" type="button" title="Novo Produto"
         class="btn-primary fixed bottom-6 right-6 z-20 w-14 h-14 rounded-full shadow-xl hover:scale-105 active:scale-95 flex items-center justify-center transition-transform">
         <i data-lucide="plus" class="w-7 h-7"></i>
       </button>
     </section>
 
-    <!-- ======================================================================
-         ABA 4: SERVIÇOS (Ordem Alfabética A-Z)
-         ====================================================================== -->
+    <!-- ABA 4: SERVIÇOS -->
     <section id="tab-servicos" class="tab-section hidden space-y-6">
       <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
@@ -563,16 +542,13 @@
 
       <div id="servicosListContainer" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
 
-      <!-- Botão Flutuante '+' -->
       <button id="btnAddServico" type="button" title="Novo Serviço"
         class="btn-primary fixed bottom-6 right-6 z-20 w-14 h-14 rounded-full shadow-xl hover:scale-105 active:scale-95 flex items-center justify-center transition-transform">
         <i data-lucide="plus" class="w-7 h-7"></i>
       </button>
     </section>
 
-    <!-- ======================================================================
-         ABA 4.5: FUNCIONÁRIOS / TÉCNICOS (Ordem Alfabética A-Z)
-         ====================================================================== -->
+    <!-- ABA 4.5: FUNCIONÁRIOS -->
     <section id="tab-funcionarios" class="tab-section hidden space-y-6">
       <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
@@ -587,16 +563,13 @@
 
       <div id="funcionariosListContainer" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
 
-      <!-- Botão Flutuante '+' -->
       <button id="btnAddFuncionario" type="button" title="Novo Funcionário"
         class="btn-primary fixed bottom-6 right-6 z-20 w-14 h-14 rounded-full shadow-xl hover:scale-105 active:scale-95 flex items-center justify-center transition-transform">
         <i data-lucide="plus" class="w-7 h-7"></i>
       </button>
     </section>
 
-    <!-- ======================================================================
-         ABA 5: BACKUP E RESTAURAÇÃO
-         ====================================================================== -->
+    <!-- ABA 5: BACKUP E RESTAURAÇÃO -->
     <section id="tab-backup" class="tab-section hidden space-y-6">
       <div>
         <h2 class="text-2xl font-bold tracking-tight">Backup e Restauração</h2>
@@ -604,7 +577,6 @@
       </div>
 
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        <!-- Card Exportar -->
         <div class="app-surface border rounded-2xl p-6 space-y-4">
           <div class="flex items-center gap-3">
             <div class="p-3 rounded-xl badge-primary-soft">
@@ -622,7 +594,6 @@
           </button>
         </div>
 
-        <!-- Card Restaurar -->
         <div class="app-surface border rounded-2xl p-6 space-y-4">
           <div class="flex items-center gap-3">
             <div class="p-3 rounded-xl badge-primary-soft">
@@ -641,7 +612,6 @@
             <span id="restoreFileName" class="text-xs app-text-muted mt-1 block">Nenhum arquivo selecionado</span>
           </label>
 
-          <!-- Preview do Backup antes de confirmar -->
           <div id="restorePreviewBox" class="hidden app-subtle border rounded-xl p-4 space-y-3">
             <p class="text-xs font-semibold uppercase tracking-wider app-text-muted">Pré-visualização do Backup</p>
             <div id="restorePreviewContent" class="text-sm space-y-1"></div>
@@ -652,7 +622,6 @@
         </div>
       </div>
 
-      <!-- Dados de Demonstração & Limpeza -->
       <div class="app-surface border rounded-2xl p-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
         <div>
           <h3 class="font-bold text-base">Ambiente de Testes & Manutenção</h3>
@@ -671,16 +640,13 @@
       </div>
     </section>
 
-    <!-- ======================================================================
-         ABA 6: CONFIGURAÇÃO (IDENTIDADE/LOGO + 5 TEMAS + SUPABASE + CÓDIGO SQL)
-         ====================================================================== -->
+    <!-- ABA 6: CONFIGURAÇÃO -->
     <section id="tab-config" class="tab-section hidden space-y-6">
       <div>
         <h2 class="text-2xl font-bold tracking-tight">Configuração do Sistema</h2>
         <p class="text-sm app-text-muted">Personalize os dados da empresa e logo do PDF, o tema visual e a integração com Supabase.</p>
       </div>
 
-      <!-- Identidade da Empresa & Logo no Cabeçalho do PDF -->
       <div class="app-surface border rounded-2xl p-6 space-y-5">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
           <div class="flex items-center gap-2.5">
@@ -697,7 +663,6 @@
         </div>
 
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
-          <!-- Upload e Pré-visualização da Logo -->
           <div class="lg:col-span-4 app-subtle border rounded-2xl p-4 space-y-3">
             <label class="block text-xs font-bold uppercase tracking-wider app-text-muted">Logo da Empresa (Cabeçalho PDF)</label>
 
@@ -722,7 +687,6 @@
             </div>
           </div>
 
-          <!-- Campos de Dados da Empresa -->
           <div class="lg:col-span-8 grid grid-cols-1 sm:grid-cols-2 gap-3.5">
             <div>
               <label class="block text-xs font-semibold uppercase tracking-wider app-text-muted mb-1">Nome Fantasia / Empresa</label>
@@ -756,7 +720,6 @@
         </div>
       </div>
 
-      <!-- Seletor de Temas (5 Modelos Prontos) -->
       <div class="app-surface border rounded-2xl p-6 space-y-4">
         <div class="flex items-center gap-2.5">
           <i data-lucide="palette" class="w-5 h-5" style="color: var(--primary)"></i>
@@ -765,7 +728,6 @@
         <p class="text-xs app-text-muted">Clique em qualquer tema abaixo para aplicar instantaneamente em todo o aplicativo sem editar código.</p>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3" id="themeCardsContainer">
-          <!-- Tema 1 -->
           <button type="button" data-set-theme="azul" class="theme-card border-2 app-border rounded-xl p-3.5 text-left transition hover:scale-[1.01]">
             <div class="flex items-center gap-2 mb-2">
               <span class="w-5 h-5 rounded-full bg-[#2563eb] border border-white shadow-xs"></span>
@@ -775,7 +737,6 @@
             <p class="text-[11px] app-text-muted">Padrão limpo e técnico</p>
           </button>
 
-          <!-- Tema 2 -->
           <button type="button" data-set-theme="esmeralda" class="theme-card border-2 app-border rounded-xl p-3.5 text-left transition hover:scale-[1.01]">
             <div class="flex items-center gap-2 mb-2">
               <span class="w-5 h-5 rounded-full bg-[#059669] border border-white shadow-xs"></span>
@@ -785,7 +746,6 @@
             <p class="text-[11px] app-text-muted">Alto contraste moderno</p>
           </button>
 
-          <!-- Tema 3 -->
           <button type="button" data-set-theme="ambar" class="theme-card border-2 app-border rounded-xl p-3.5 text-left transition hover:scale-[1.01]">
             <div class="flex items-center gap-2 mb-2">
               <span class="w-5 h-5 rounded-full bg-[#d97706] border border-white shadow-xs"></span>
@@ -795,7 +755,6 @@
             <p class="text-[11px] app-text-muted">Oficinas e manutenção</p>
           </button>
 
-          <!-- Tema 4 -->
           <button type="button" data-set-theme="roxo" class="theme-card border-2 app-border rounded-xl p-3.5 text-left transition hover:scale-[1.01]">
             <div class="flex items-center gap-2 mb-2">
               <span class="w-5 h-5 rounded-full bg-[#7c3aed] border border-white shadow-xs"></span>
@@ -805,7 +764,6 @@
             <p class="text-[11px] app-text-muted">Visual sofisticado</p>
           </button>
 
-          <!-- Tema 5 -->
           <button type="button" data-set-theme="dark" class="theme-card border-2 app-border rounded-xl p-3.5 text-left transition hover:scale-[1.01]">
             <div class="flex items-center gap-2 mb-2">
               <span class="w-5 h-5 rounded-full bg-[#38bdf8] border border-white shadow-xs"></span>
@@ -817,12 +775,14 @@
         </div>
       </div>
 
-      <!-- Integração Supabase -->
       <div class="app-surface border rounded-2xl p-6 space-y-5">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
           <div class="flex items-center gap-2.5">
             <i data-lucide="cloud" class="w-5 h-5" style="color: var(--primary)"></i>
-            <h3 class="font-bold text-lg">Integração com Banco de Dados Supabase</h3>
+            <div>
+              <h3 class="font-bold text-lg">Integração com Banco de Dados Supabase</h3>
+              <p class="text-xs app-text-muted">Credenciais embutidas no código com renovação automática de sessão na virada do dia.</p>
+            </div>
           </div>
           <span id="supabaseBadgeStatus" class="text-xs px-3 py-1 rounded-full app-subtle border font-medium">Desconectado (Modo Local)</span>
         </div>
@@ -833,8 +793,8 @@
             <input type="url" id="sbUrl" placeholder="https://seu-projeto.supabase.co" class="app-input" />
           </div>
           <div>
-            <label class="block text-xs font-semibold uppercase tracking-wider app-text-muted mb-1.5">Supabase Anon / Public Key</label>
-            <input type="password" id="sbKey" placeholder="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9..." class="app-input" />
+            <label class="block text-xs font-semibold uppercase tracking-wider app-text-muted mb-1.5">Supabase Publishable / Anon Key</label>
+            <input type="password" id="sbKey" placeholder="sb_publishable_..." class="app-input" />
           </div>
         </div>
 
@@ -863,7 +823,6 @@
           </div>
         </div>
 
-        <!-- Bloco com Código SQL Completo para Supabase -->
         <div class="pt-4 border-t app-border space-y-2.5">
           <div class="flex items-center justify-between gap-2">
             <div>
@@ -880,7 +839,6 @@
 -- SCRIPT SQL COMPLETO E CORRIGIDO PARA SUPABASE - GESTOR DE ORDENS DE SERVIÇO
 -- ============================================================================
 
--- 1. TABELA DE CLIENTES
 CREATE TABLE IF NOT EXISTS public.clientes (
   id TEXT PRIMARY KEY,
   nome TEXT NOT NULL,
@@ -896,7 +854,6 @@ CREATE TABLE IF NOT EXISTS public.clientes (
   updated_at TIMESTAMPTZ DEFAULT NOW()
 );
 
--- 2. TABELA DE PRODUTOS / MATERIAIS
 CREATE TABLE IF NOT EXISTS public.produtos (
   id TEXT PRIMARY KEY,
   nome TEXT NOT NULL,
@@ -908,7 +865,6 @@ CREATE TABLE IF NOT EXISTS public.produtos (
   updated_at TIMESTAMPTZ DEFAULT NOW()
 );
 
--- 3. TABELA DE SERVIÇOS
 CREATE TABLE IF NOT EXISTS public.servicos (
   id TEXT PRIMARY KEY,
   descricao TEXT NOT NULL,
@@ -918,7 +874,6 @@ CREATE TABLE IF NOT EXISTS public.servicos (
   updated_at TIMESTAMPTZ DEFAULT NOW()
 );
 
--- 4. TABELA DE FUNCIONÁRIOS / TÉCNICOS
 CREATE TABLE IF NOT EXISTS public.funcionarios (
   id TEXT PRIMARY KEY,
   nome TEXT NOT NULL,
@@ -930,7 +885,6 @@ CREATE TABLE IF NOT EXISTS public.funcionarios (
   updated_at TIMESTAMPTZ DEFAULT NOW()
 );
 
--- 5. TABELA DE ORDENS DE SERVIÇO
 CREATE TABLE IF NOT EXISTS public.ordens_servico (
   id TEXT PRIMARY KEY,
   numero INTEGER NOT NULL,
@@ -953,7 +907,6 @@ CREATE TABLE IF NOT EXISTS public.ordens_servico (
   updated_at TIMESTAMPTZ DEFAULT NOW()
 );
 
--- 6. TABELA DE CONFIGURAÇÃO DA EMPRESA (CABEÇALHO DO PDF)
 CREATE TABLE IF NOT EXISTS public.configuracoes_empresa (
   id TEXT PRIMARY KEY DEFAULT 'padrao',
   nome TEXT,
@@ -967,23 +920,19 @@ CREATE TABLE IF NOT EXISTS public.configuracoes_empresa (
   updated_at TIMESTAMPTZ DEFAULT NOW()
 );
 
--- Garante colunas novas caso as tabelas já tenham sido criadas anteriormente
 ALTER TABLE public.servicos ADD COLUMN IF NOT EXISTS subitens TEXT;
 ALTER TABLE public.ordens_servico ADD COLUMN IF NOT EXISTS funcionario_id TEXT;
 ALTER TABLE public.ordens_servico ADD COLUMN IF NOT EXISTS funcionario_nome TEXT;
 
--- Índices para buscas rápidas
 CREATE INDEX IF NOT EXISTS idx_os_numero ON public.ordens_servico(numero);
 CREATE INDEX IF NOT EXISTS idx_os_status ON public.ordens_servico(status);
 CREATE INDEX IF NOT EXISTS idx_clientes_nome ON public.clientes(nome);
 CREATE INDEX IF NOT EXISTS idx_funcionarios_nome ON public.funcionarios(nome);
 
--- Permissões explícitas de schema e tabelas para Anon / Authenticated
 GRANT USAGE ON SCHEMA public TO anon, authenticated;
 GRANT ALL ON ALL TABLES IN SCHEMA public TO anon, authenticated;
 GRANT ALL ON ALL SEQUENCES IN SCHEMA public TO anon, authenticated;
 
--- Habilita RLS com política aberta para uso interno via Anon Key
 ALTER TABLE public.clientes ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.produtos ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.servicos ENABLE ROW LEVEL SECURITY;
@@ -1009,7 +958,6 @@ CREATE POLICY "Acesso interno ordens" ON public.ordens_servico FOR ALL TO anon, 
 DROP POLICY IF EXISTS "Acesso interno config_empresa" ON public.configuracoes_empresa;
 CREATE POLICY "Acesso interno config_empresa" ON public.configuracoes_empresa FOR ALL TO anon, authenticated USING (true) WITH CHECK (true);
 
--- Recarrega o cache da API PostgREST do Supabase
 NOTIFY pgrst, 'reload schema';</pre>
         </div>
       </div>
@@ -1017,12 +965,9 @@ NOTIFY pgrst, 'reload schema';</pre>
 
   </main>
 
-  <!-- ========================================================================
-       MODAL 1: ORDEM DE SERVIÇO (3 ABAS INTERNAS: RESUMO | ITENS | EQUIPAMENTOS)
-       ======================================================================== -->
+  <!-- MODAL 1: ORDEM DE SERVIÇO -->
   <div id="modalOS" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/60 backdrop-blur-xs p-2 sm:p-4">
     <div class="app-surface border rounded-2xl w-full max-w-4xl max-h-[94vh] flex flex-col shadow-2xl overflow-hidden">
-      <!-- Cabeçalho do Modal OS -->
       <div class="px-5 py-4 border-b app-border flex items-center justify-between shrink-0">
         <div class="flex items-center gap-3">
           <div class="w-9 h-9 rounded-xl badge-primary-soft flex items-center justify-center font-bold">
@@ -1038,7 +983,6 @@ NOTIFY pgrst, 'reload schema';</pre>
         </button>
       </div>
 
-      <!-- Abas Internas do Modal de OS -->
       <div class="px-5 pt-3 border-b app-border app-subtle flex gap-2 shrink-0 overflow-x-auto">
         <button type="button" data-os-modal-tab="resumo" class="os-modal-tab-btn btn-primary px-4 py-2 rounded-t-xl text-xs sm:text-sm font-semibold flex items-center gap-2">
           <i data-lucide="clipboard-list" class="w-4 h-4"></i>
@@ -1056,13 +1000,9 @@ NOTIFY pgrst, 'reload schema';</pre>
         </button>
       </div>
 
-      <!-- Corpo Scrollável do Modal OS -->
       <div class="p-5 overflow-y-auto flex-1 space-y-5">
-
-        <!-- SUB-ABA 1: RESUMO -->
         <div id="osSubTab-resumo" class="os-subtab space-y-5">
           <div class="grid grid-cols-1 md:grid-cols-12 gap-4">
-            <!-- Campo Cliente + Botão + Novo -->
             <div class="md:col-span-6">
               <label class="block text-xs font-semibold uppercase tracking-wider app-text-muted mb-1.5">Cliente *</label>
               <div class="flex gap-2">
@@ -1076,7 +1016,6 @@ NOTIFY pgrst, 'reload schema';</pre>
               </div>
             </div>
 
-            <!-- Campo Funcionário Responsável + Botão + Novo -->
             <div class="md:col-span-6">
               <label class="block text-xs font-semibold uppercase tracking-wider app-text-muted mb-1.5">Funcionário / Técnico Responsável</label>
               <div class="flex gap-2">
@@ -1090,7 +1029,6 @@ NOTIFY pgrst, 'reload schema';</pre>
               </div>
             </div>
 
-            <!-- Campo Status -->
             <div class="md:col-span-6">
               <label class="block text-xs font-semibold uppercase tracking-wider app-text-muted mb-1.5">Status</label>
               <select id="osStatusSelect" class="app-input">
@@ -1104,14 +1042,12 @@ NOTIFY pgrst, 'reload schema';</pre>
               </select>
             </div>
 
-            <!-- Campo Data de Criação Editável -->
             <div class="md:col-span-6">
               <label class="block text-xs font-semibold uppercase tracking-wider app-text-muted mb-1.5">Data de Criação</label>
               <input type="datetime-local" id="osDataInput" class="app-input" />
             </div>
           </div>
 
-          <!-- Bloco Organizado: ORDEM DE SERVIÇO -->
           <div class="app-subtle border rounded-2xl p-4 space-y-3">
             <div class="flex items-center gap-2 border-b app-border pb-2">
               <i data-lucide="file-signature" class="w-4 h-4" style="color: var(--primary)"></i>
@@ -1127,7 +1063,6 @@ NOTIFY pgrst, 'reload schema';</pre>
             </div>
           </div>
 
-          <!-- Resumo Financeiro em Tempo Real -->
           <div class="app-subtle border rounded-2xl p-4 space-y-3">
             <div class="flex items-center justify-between border-b app-border pb-2">
               <span class="text-xs font-bold uppercase tracking-wider app-text-muted">Resumo Financeiro</span>
@@ -1152,7 +1087,6 @@ NOTIFY pgrst, 'reload schema';</pre>
                 <span id="osDisplayTotalServicos" class="font-medium">R$ 0,00</span>
               </div>
 
-              <!-- Linha do Desconto e Botão DESCONTO -->
               <div class="pt-2 border-t app-border">
                 <div class="flex flex-wrap items-center justify-between gap-2">
                   <button type="button" id="btnToggleDesconto" class="px-3 py-1.5 rounded-lg border app-border text-xs font-bold uppercase tracking-wider hover:opacity-80 flex items-center gap-1.5">
@@ -1162,7 +1096,6 @@ NOTIFY pgrst, 'reload schema';</pre>
                   <span id="osDisplayDesconto" class="text-sm font-semibold text-red-500">- R$ 0,00</span>
                 </div>
 
-                <!-- Painel Expansível de Desconto -->
                 <div id="descontoControlBox" class="hidden mt-3 p-3 rounded-xl app-surface border grid grid-cols-1 sm:grid-cols-3 gap-2.5 items-end">
                   <div>
                     <label class="block text-[11px] font-semibold app-text-muted mb-1">Tipo de Desconto</label>
@@ -1181,7 +1114,6 @@ NOTIFY pgrst, 'reload schema';</pre>
                 </div>
               </div>
 
-              <!-- TOTAL FINAL -->
               <div class="pt-3 border-t app-border flex justify-between items-center">
                 <span class="text-base font-bold uppercase">Total</span>
                 <span id="osDisplayTotalFinal" class="text-xl sm:text-2xl font-bold" style="color: var(--primary)">R$ 0,00</span>
@@ -1190,9 +1122,7 @@ NOTIFY pgrst, 'reload schema';</pre>
           </div>
         </div>
 
-        <!-- SUB-ABA 2: ITENS (SERVIÇOS E PRODUTOS) -->
         <div id="osSubTab-itens" class="os-subtab hidden space-y-5">
-          <!-- Dois Botões Principais -->
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <button type="button" id="btnOpenAddServicoToOS" class="btn-primary py-3 px-4 rounded-xl font-bold text-sm flex items-center justify-center gap-2 shadow">
               <i data-lucide="wrench" class="w-4 h-4"></i>
@@ -1204,7 +1134,6 @@ NOTIFY pgrst, 'reload schema';</pre>
             </button>
           </div>
 
-          <!-- Painel Seletor de Serviço para OS -->
           <div id="selectorServicoBox" class="hidden app-subtle border rounded-2xl p-4 space-y-3">
             <div class="flex items-center justify-between">
               <h4 class="font-bold text-sm flex items-center gap-2">
@@ -1238,7 +1167,6 @@ NOTIFY pgrst, 'reload schema';</pre>
             </div>
           </div>
 
-          <!-- Painel Seletor de Produto para OS -->
           <div id="selectorProdutoBox" class="hidden app-subtle border rounded-2xl p-4 space-y-3">
             <div class="flex items-center justify-between">
               <h4 class="font-bold text-sm flex items-center gap-2">
@@ -1272,7 +1200,6 @@ NOTIFY pgrst, 'reload schema';</pre>
             </div>
           </div>
 
-          <!-- Lista de Serviços Adicionados à OS -->
           <div class="space-y-2">
             <div class="flex items-center justify-between">
               <h4 class="text-xs font-bold uppercase tracking-wider app-text-muted">Serviços na Ordem de Serviço</h4>
@@ -1281,7 +1208,6 @@ NOTIFY pgrst, 'reload schema';</pre>
             <div id="osServicosItemsList" class="space-y-2"></div>
           </div>
 
-          <!-- Lista de Produtos Adicionados à OS -->
           <div class="space-y-2 pt-2 border-t app-border">
             <div class="flex items-center justify-between">
               <h4 class="text-xs font-bold uppercase tracking-wider app-text-muted">Produtos / Materiais na Ordem de Serviço</h4>
@@ -1291,9 +1217,7 @@ NOTIFY pgrst, 'reload schema';</pre>
           </div>
         </div>
 
-        <!-- SUB-ABA 3: EQUIPAMENTOS -->
         <div id="osSubTab-equipamentos" class="os-subtab hidden space-y-5">
-          <!-- Sugestão de equipamentos anteriores do mesmo cliente -->
           <div id="clientPreviousEquipmentsBox" class="hidden app-subtle border rounded-2xl p-3.5 space-y-2">
             <p class="text-xs font-bold flex items-center gap-1.5" style="color: var(--primary)">
               <i data-lucide="history" class="w-4 h-4"></i>
@@ -1302,7 +1226,6 @@ NOTIFY pgrst, 'reload schema';</pre>
             <div id="clientPreviousEquipmentsList" class="flex flex-wrap gap-2"></div>
           </div>
 
-          <!-- Formulário Estruturado para Adicionar Equipamento -->
           <div class="app-subtle border rounded-2xl p-4 space-y-3">
             <h4 class="font-bold text-sm flex items-center gap-2">
               <i data-lucide="cpu" class="w-4 h-4" style="color: var(--primary)"></i>
@@ -1343,16 +1266,13 @@ NOTIFY pgrst, 'reload schema';</pre>
             </div>
           </div>
 
-          <!-- Lista de Equipamentos da OS Atual -->
           <div class="space-y-2">
             <h4 class="text-xs font-bold uppercase tracking-wider app-text-muted">Equipamentos Vinculados a esta OS</h4>
             <div id="osEquipamentosList" class="space-y-2.5"></div>
           </div>
         </div>
-
       </div>
 
-      <!-- Rodapé do Modal OS -->
       <div class="px-5 py-3.5 border-t app-border app-subtle flex flex-wrap items-center justify-between gap-2 shrink-0">
         <div class="flex flex-wrap items-center gap-2">
           <button type="button" id="btnDownloadPDFFromModalOS" class="btn-primary px-4 py-2 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-2 shadow">
@@ -1378,12 +1298,9 @@ NOTIFY pgrst, 'reload schema';</pre>
     </div>
   </div>
 
-  <!-- ========================================================================
-       MODAL 2: CADASTRO / EDIÇÃO DE CLIENTE
-       ======================================================================== -->
+  <!-- MODAL 2: CLIENTE -->
   <div id="modalCliente" class="fixed inset-0 z-[60] hidden items-center justify-center bg-black/60 backdrop-blur-xs p-3 sm:p-4">
     <form id="formCliente" class="app-surface border rounded-2xl w-full max-w-2xl max-h-[92vh] flex flex-col shadow-2xl overflow-hidden">
-      <!-- Cabeçalho com Botão de Confirmar no Canto Superior Direito -->
       <div class="px-5 py-4 border-b app-border flex items-center justify-between gap-2 shrink-0">
         <div class="flex items-center gap-2.5">
           <button type="button" onclick="closeModal('modalCliente')" class="p-1.5 rounded-lg hover:opacity-75 app-subtle border" title="Fechar">
@@ -1421,7 +1338,6 @@ NOTIFY pgrst, 'reload schema';</pre>
           <input type="email" id="clienteEmailInput" placeholder="cliente@exemplo.com" class="app-input" />
         </div>
 
-        <!-- Bloco Endereço -->
         <div class="app-subtle border rounded-xl p-4 space-y-3">
           <p class="text-xs font-bold uppercase tracking-wider app-text-muted">Endereço</p>
           <div class="grid grid-cols-1 sm:grid-cols-12 gap-3">
@@ -1475,12 +1391,9 @@ NOTIFY pgrst, 'reload schema';</pre>
     </form>
   </div>
 
-  <!-- ========================================================================
-       MODAL 3: CADASTRO / EDIÇÃO DE SERVIÇO (BOTÃO CONFIRMAR CANTO SUPERIOR DIREITO)
-       ======================================================================== -->
+  <!-- MODAL 3: SERVIÇO -->
   <div id="modalServico" class="fixed inset-0 z-[60] hidden items-center justify-center bg-black/60 backdrop-blur-xs p-3 sm:p-4">
     <form id="formServico" class="app-surface border rounded-2xl w-full max-w-lg flex flex-col shadow-2xl overflow-hidden">
-      <!-- Cabeçalho com Botão Pequeno de Confirmar no Canto Superior Direito -->
       <div class="px-5 py-4 border-b app-border flex items-center justify-between gap-2">
         <div class="flex items-center gap-2.5">
           <button type="button" onclick="closeModal('modalServico')" class="p-1.5 rounded-lg hover:opacity-75 app-subtle border" title="Fechar">
@@ -1520,12 +1433,9 @@ NOTIFY pgrst, 'reload schema';</pre>
     </form>
   </div>
 
-  <!-- ========================================================================
-       MODAL 4: CADASTRO / EDIÇÃO DE PRODUTO
-       ======================================================================== -->
+  <!-- MODAL 4: PRODUTO -->
   <div id="modalProduto" class="fixed inset-0 z-[60] hidden items-center justify-center bg-black/60 backdrop-blur-xs p-3 sm:p-4">
     <form id="formProduto" class="app-surface border rounded-2xl w-full max-w-lg flex flex-col shadow-2xl overflow-hidden">
-      <!-- Cabeçalho com Botão Confirmar no Canto Superior Direito -->
       <div class="px-5 py-4 border-b app-border flex items-center justify-between gap-2">
         <div class="flex items-center gap-2.5">
           <button type="button" onclick="closeModal('modalProduto')" class="p-1.5 rounded-lg hover:opacity-75 app-subtle border" title="Fechar">
@@ -1584,9 +1494,7 @@ NOTIFY pgrst, 'reload schema';</pre>
     </form>
   </div>
 
-  <!-- ========================================================================
-       MODAL 5: CADASTRO / EDIÇÃO DE FUNCIONÁRIO
-       ======================================================================== -->
+  <!-- MODAL 5: FUNCIONÁRIO -->
   <div id="modalFuncionario" class="fixed inset-0 z-[60] hidden items-center justify-center bg-black/60 backdrop-blur-xs p-3 sm:p-4">
     <form id="formFuncionario" class="app-surface border rounded-2xl w-full max-w-lg flex flex-col shadow-2xl overflow-hidden">
       <div class="px-5 py-4 border-b app-border flex items-center justify-between gap-2">
@@ -1640,17 +1548,16 @@ NOTIFY pgrst, 'reload schema';</pre>
     </form>
   </div>
 
-  <!-- ========================================================================
-       JAVASCRIPT MODULAR E COMPLETO DO SISTEMA
-       ======================================================================== -->
+  <!-- JAVASCRIPT MODULAR E COMPLETO DO SISTEMA -->
   <script>
     (function () {
       'use strict';
 
-      // ======================================================================
-      // 1. ESTADO GLOBAL & CHAVE DO LOCALSTORAGE
-      // ======================================================================
       const STORAGE_KEY = 'gestor_os_app_v1';
+
+      // Credenciais Supabase embutidas fixas
+      const EMBEDDED_SUPABASE_URL = 'https://qrzavkrqhwcferidetpl.supabase.co';
+      const EMBEDDED_SUPABASE_KEY = 'sb_publishable_GQc3bKv2lEBmZyNBMTuhpg_BCEfIEe2';
 
       let state = {
         ordens: [],
@@ -1660,9 +1567,9 @@ NOTIFY pgrst, 'reload schema';</pre>
         funcionarios: [],
         config: {
           theme: 'azul',
-          sbUrl: '',
-          sbKey: '',
-          sbAutoSync: false,
+          sbUrl: EMBEDDED_SUPABASE_URL,
+          sbKey: EMBEDDED_SUPABASE_KEY,
+          sbAutoSync: true,
           empresa: {
             nome: '',
             responsavel: '',
@@ -1680,14 +1587,17 @@ NOTIFY pgrst, 'reload schema';</pre>
       let currentOSStage = 'orcamento';
       let activeOSDraft = null;
       let supabaseClient = null;
+      let authListenerBound = false;
       let pendingRestoreData = null;
       let quickCallbackContext = null;
       let autoSyncDebounceTimer = null;
       let isSyncingNow = false;
+      let lastKnownDayKey = getLocalDayKey();
 
-      // ======================================================================
-      // 2. UTILITÁRIOS DE FORMATAÇÃO, ID E UI (TOASTS / CONFIRM / MODAIS)
-      // ======================================================================
+      function getLocalDayKey(dateObj = new Date()) {
+        return `${dateObj.getFullYear()}-${dateObj.getMonth() + 1}-${dateObj.getDate()}`;
+      }
+
       function generateId(prefix = 'id') {
         return `${prefix}_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`;
       }
@@ -1848,9 +1758,6 @@ NOTIFY pgrst, 'reload schema';</pre>
         el.classList.remove('flex');
       };
 
-      // ======================================================================
-      // 3. PERSISTÊNCIA LOCAL & GERENCIAMENTO DE TEMAS
-      // ======================================================================
       function loadState() {
         try {
           const raw = localStorage.getItem(STORAGE_KEY);
@@ -1864,8 +1771,8 @@ NOTIFY pgrst, 'reload schema';</pre>
               funcionarios: Array.isArray(parsed.funcionarios) ? parsed.funcionarios : [],
               config: {
                 theme: parsed.config?.theme || 'azul',
-                sbUrl: parsed.config?.sbUrl || '',
-                sbKey: parsed.config?.sbKey || '',
+                sbUrl: EMBEDDED_SUPABASE_URL,
+                sbKey: EMBEDDED_SUPABASE_KEY,
                 sbAutoSync: parsed.config?.sbAutoSync !== undefined ? Boolean(parsed.config.sbAutoSync) : true,
                 empresa: {
                   nome: parsed.config?.empresa?.nome || '',
@@ -1910,6 +1817,8 @@ NOTIFY pgrst, 'reload schema';</pre>
 
       function saveState(triggerAutoSync = true) {
         try {
+          state.config.sbUrl = EMBEDDED_SUPABASE_URL;
+          state.config.sbKey = EMBEDDED_SUPABASE_KEY;
           localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
           updateSidebarBadges();
           if (triggerAutoSync && state.config.sbAutoSync && state.config.sbUrl && state.config.sbKey) {
@@ -1951,7 +1860,6 @@ NOTIFY pgrst, 'reload schema';</pre>
         document.documentElement.setAttribute('data-theme', chosen);
         state.config.theme = chosen;
 
-        // Destacar card do tema ativo
         document.querySelectorAll('.theme-card').forEach((card) => {
           if (card.dataset.setTheme === chosen) {
             card.style.borderColor = 'var(--primary)';
@@ -1963,20 +1871,39 @@ NOTIFY pgrst, 'reload schema';</pre>
         });
       }
 
-      // ======================================================================
-      // 4. INTEGRAÇÃO SUPABASE (CLIENT, TESTE, PUSH E PULL)
-      // ======================================================================
       function initSupabaseClient() {
-        const url = state.config.sbUrl?.trim();
-        const key = state.config.sbKey?.trim();
+        const url = (state.config.sbUrl || EMBEDDED_SUPABASE_URL).trim();
+        const key = (state.config.sbKey || EMBEDDED_SUPABASE_KEY).trim();
         const badge = document.getElementById('supabaseBadgeStatus');
         const dot = document.getElementById('syncDot');
         const label = document.getElementById('syncLabel');
 
         if (url && key && window.supabase) {
           try {
-            supabaseClient = window.supabase.createClient(url, key);
-            badge.textContent = 'Configurado';
+            if (!supabaseClient) {
+              supabaseClient = window.supabase.createClient(url, key, {
+                auth: {
+                  persistSession: true,
+                  autoRefreshToken: true,
+                  detectSessionInUrl: true
+                }
+              });
+            }
+
+            if (!authListenerBound && supabaseClient.auth && typeof supabaseClient.auth.onAuthStateChange === 'function') {
+              authListenerBound = true;
+              supabaseClient.auth.onAuthStateChange(async (event, session) => {
+                if (event === 'TOKEN_REFRESHED' || event === 'SIGNED_IN') {
+                  if (state.config.sbAutoSync && !isSyncingNow && !activeOSDraft) {
+                    await pullFromSupabase(true);
+                  }
+                } else if (event === 'SIGNED_OUT' && !session) {
+                  if (label) label.textContent = 'Sessão encerrada — faça login';
+                }
+              });
+            }
+
+            badge.textContent = 'Embutido & Conectado';
             badge.className = 'text-xs px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 font-semibold';
             dot.className = 'w-2.5 h-2.5 rounded-full bg-emerald-400 shrink-0';
             label.textContent = state.config.sbAutoSync ? 'Supabase Auto-Sync Ativo' : 'Supabase Conectado (Manual)';
@@ -1993,10 +1920,28 @@ NOTIFY pgrst, 'reload schema';</pre>
         return null;
       }
 
-      async function testSupabaseConnection() {
+      async function ensureSupabaseSessionAlive() {
         const client = initSupabaseClient();
+        if (!client || !client.auth || typeof client.auth.getSession !== 'function') return client;
+        try {
+          const { data } = await client.auth.getSession();
+          const session = data?.session;
+          if (session && session.expires_at) {
+            const nowSec = Math.floor(Date.now() / 1000);
+            if (session.expires_at - nowSec < 300 && typeof client.auth.refreshSession === 'function') {
+              await client.auth.refreshSession();
+            }
+          }
+        } catch (err) {
+          console.warn('Verificação de sessão Supabase:', err);
+        }
+        return client;
+      }
+
+      async function testSupabaseConnection() {
+        const client = await ensureSupabaseSessionAlive();
         if (!client) {
-          showToast('Informe a Project URL e a Anon Key antes de testar.', 'warning');
+          showToast('Informe a Project URL e a Key antes de testar.', 'warning');
           return;
         }
         try {
@@ -2016,7 +1961,7 @@ NOTIFY pgrst, 'reload schema';</pre>
       }
 
       async function pushToSupabase(silent = false) {
-        const client = initSupabaseClient();
+        const client = await ensureSupabaseSessionAlive();
         if (!client) {
           if (!silent) showToast('Configure URL e Key do Supabase primeiro.', 'warning');
           return;
@@ -2151,7 +2096,7 @@ NOTIFY pgrst, 'reload schema';</pre>
       }
 
       async function pullFromSupabase(silent = false) {
-        const client = initSupabaseClient();
+        const client = await ensureSupabaseSessionAlive();
         if (!client) {
           if (!silent) showToast('Configure URL e Key do Supabase primeiro.', 'warning');
           return;
@@ -2265,7 +2210,7 @@ NOTIFY pgrst, 'reload schema';</pre>
           const dot = document.getElementById('syncDot');
           const label = document.getElementById('syncLabel');
           if (dot) dot.className = 'w-2.5 h-2.5 rounded-full bg-emerald-400 shrink-0';
-          if (label) label.textContent = 'Supabase Online Ativo';
+          if (label) label.textContent = `Supabase Online (${new Date().toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' })})`;
           if (!silent) showToast('Dados baixados do Supabase com sucesso!', 'success');
         } catch (err) {
           console.error(err);
@@ -2273,9 +2218,6 @@ NOTIFY pgrst, 'reload schema';</pre>
         }
       }
 
-      // ======================================================================
-      // 5. NAVEGAÇÃO PRINCIPAL & BADGES
-      // ======================================================================
       function updateSidebarBadges() {
         document.getElementById('badgeTotalOS').textContent = state.ordens.length;
         document.getElementById('badgeTotalClientes').textContent = state.clientes.length;
@@ -2294,7 +2236,6 @@ NOTIFY pgrst, 'reload schema';</pre>
           btn.classList.toggle('active', btn.dataset.tab === tabName);
         });
 
-        // Fechar menu mobile ao navegar
         document.getElementById('sidebar').classList.add('-translate-x-full');
         document.getElementById('sidebarBackdrop').classList.add('hidden');
 
@@ -2302,9 +2243,6 @@ NOTIFY pgrst, 'reload schema';</pre>
         if (window.lucide) lucide.createIcons();
       }
 
-      // ======================================================================
-      // 6. LÓGICA DE ORDENS DE SERVIÇO (ETAPAS, MODAL '+' E CÁLCULOS)
-      // ======================================================================
       function getStageForStatus(status) {
         if (status === 'Em orçamento' || status === 'Aguardando material') return 'orcamento';
         if (status === 'Aprovado' || status === 'Em progresso') return 'execucao';
@@ -2356,7 +2294,6 @@ NOTIFY pgrst, 'reload schema';</pre>
       }
 
       function populateOSSelects() {
-        // Clientes ordenados A-Z
         const cliSelect = document.getElementById('osClienteSelect');
         const currentCli = activeOSDraft ? activeOSDraft.clienteId : cliSelect.value;
         const sortedClientes = [...state.clientes].sort((a, b) => a.nome.localeCompare(b.nome, 'pt-BR'));
@@ -2367,7 +2304,6 @@ NOTIFY pgrst, 'reload schema';</pre>
             .join('');
         if (currentCli) cliSelect.value = currentCli;
 
-        // Funcionários ordenados A-Z
         const funcSelect = document.getElementById('osFuncionarioSelect');
         const currentFunc = activeOSDraft ? activeOSDraft.funcionarioId : funcSelect.value;
         const sortedFuncs = [...state.funcionarios].sort((a, b) => a.nome.localeCompare(b.nome, 'pt-BR'));
@@ -2378,7 +2314,6 @@ NOTIFY pgrst, 'reload schema';</pre>
             .join('');
         if (currentFunc) funcSelect.value = currentFunc;
 
-        // Serviços ordenados A-Z
         const srvSelect = document.getElementById('selectServicoForOS');
         const sortedServicos = [...state.servicos].sort((a, b) => a.descricao.localeCompare(b.descricao, 'pt-BR'));
         srvSelect.innerHTML =
@@ -2389,7 +2324,6 @@ NOTIFY pgrst, 'reload schema';</pre>
           document.getElementById('priceServicoForOS').value = sortedServicos[0].preco;
         }
 
-        // Produtos ordenados A-Z
         const prdSelect = document.getElementById('selectProdutoForOS');
         const sortedProdutos = [...state.produtos].sort((a, b) => a.nome.localeCompare(b.nome, 'pt-BR'));
         prdSelect.innerHTML =
@@ -2445,7 +2379,6 @@ NOTIFY pgrst, 'reload schema';</pre>
       function renderOSItemsLists() {
         if (!activeOSDraft) return;
 
-        // Lista de Serviços da OS
         const srvContainer = document.getElementById('osServicosItemsList');
         if (activeOSDraft.servicos.length === 0) {
           srvContainer.innerHTML = `<p class="text-xs app-text-muted italic py-2">Nenhum serviço adicionado.</p>`;
@@ -2472,7 +2405,6 @@ NOTIFY pgrst, 'reload schema';</pre>
             .join('');
         }
 
-        // Lista de Produtos da OS
         const prdContainer = document.getElementById('osProdutosItemsList');
         if (activeOSDraft.produtos.length === 0) {
           prdContainer.innerHTML = `<p class="text-xs app-text-muted italic py-2">Nenhum produto adicionado.</p>`;
@@ -2746,13 +2678,9 @@ NOTIFY pgrst, 'reload schema';</pre>
         showToast('Ordem de Serviço excluída.', 'info');
       };
 
-      // ======================================================================
-      // 7. RENDERIZAÇÃO DA LISTA DE ORDENS DE SERVIÇO
-      // ======================================================================
       function renderOrdens() {
         const query = (document.getElementById('searchOS').value || '').toLowerCase().trim();
 
-        // Atualizar contadores das 3 etapas
         const cOrc = state.ordens.filter((o) => getStageForStatus(o.status) === 'orcamento').length;
         const cExe = state.ordens.filter((o) => getStageForStatus(o.status) === 'execucao').length;
         const cHis = state.ordens.filter((o) => getStageForStatus(o.status) === 'historico').length;
@@ -2858,9 +2786,6 @@ NOTIFY pgrst, 'reload schema';</pre>
         if (window.lucide) lucide.createIcons({ nodes: [container] });
       }
 
-      // ======================================================================
-      // 8. GERAÇÃO DE PDF DIRETO E LAYOUT PROFISSIONAL DA ORDEM DE SERVIÇO
-      // ======================================================================
       function generatePrintHTML(os) {
         const cli = state.clientes.find((c) => c.id === os.clienteId) || {};
         const emp = state.config.empresa || {};
@@ -2891,7 +2816,6 @@ NOTIFY pgrst, 'reload schema';</pre>
         const subtotal = roundMoney(totalProdutos + totalServicos);
         const descontoAbatido = Math.max(0, roundMoney(subtotal - (Number(os.total) || 0)));
 
-        // Bloco da Logo (Esquerda do Cabeçalho)
         const logoBlockHTML = emp.logoBase64
           ? `<img src="${emp.logoBase64}" alt="Logo" style="max-width: 145px; max-height: 110px; object-fit: contain; display: block; margin: 0 auto;" />`
           : `<div style="width: 130px; height: 95px; background: #ea580c; color: #ffffff; border-radius: 6px; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 8px; text-align: center; margin: 0 auto;">
@@ -2901,18 +2825,11 @@ NOTIFY pgrst, 'reload schema';</pre>
 
         return `
           <div style="font-family: Arial, Helvetica, sans-serif; color: #111827; background: #ffffff; width: 100%; max-width: 760px; margin: 0 auto; font-size: 10.5px; line-height: 1.22; padding: 6px;">
-            
-            <!-- ============================================================
-                 CABEÇALHO EM 3 COLUNAS (LOGO | DADOS EMPRESA | CAIXA Nº OS)
-                 ============================================================ -->
             <table style="width: 100%; border-collapse: collapse; border: 1.5px solid #374151; margin-bottom: 7px;">
               <tr>
-                <!-- Coluna 1: Logo -->
                 <td style="width: 24%; padding: 7px; text-align: center; vertical-align: middle; border-right: 1px solid #9ca3af;">
                   ${logoBlockHTML}
                 </td>
-
-                <!-- Coluna 2: Dados da Empresa -->
                 <td style="width: 48%; padding: 7px 10px; text-align: center; vertical-align: middle; border-right: 1px solid #9ca3af; line-height: 1.25;">
                   <div style="font-size: 14px; font-weight: 800; text-transform: uppercase; color: #111827; margin-bottom: 1px;">
                     ${escapeHTML(empNome)}
@@ -2924,8 +2841,6 @@ NOTIFY pgrst, 'reload schema';</pre>
                   ${empTel ? `<div style="font-size: 10.5px; color: #374151;">${escapeHTML(empTel)}</div>` : ''}
                   ${empEmail ? `<div style="font-size: 10.5px; color: #374151;">${escapeHTML(empEmail)}</div>` : ''}
                 </td>
-
-                <!-- Coluna 3: Identificação da OS -->
                 <td style="width: 28%; padding: 7px 10px; vertical-align: middle; background: #f9fafb; line-height: 1.28;">
                   <div style="font-size: 12px; font-weight: 800; text-transform: uppercase; text-align: center; border-bottom: 1px solid #9ca3af; padding-bottom: 3px; margin-bottom: 5px;">
                     ORDEM DE SERVIÇO
@@ -2944,9 +2859,6 @@ NOTIFY pgrst, 'reload schema';</pre>
               </tr>
             </table>
 
-            <!-- ============================================================
-                 BLOCO: INFORMAÇÕES DO CLIENTE
-                 ============================================================ -->
             <div style="background: #e5e7eb; border: 1.5px solid #374151; border-bottom: none; padding: 3px 7px; font-weight: 800; font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.03em; line-height: 1.2;">
               INFORMAÇÕES DO CLIENTE
             </div>
@@ -2977,9 +2889,6 @@ NOTIFY pgrst, 'reload schema';</pre>
               </tr>
             </table>
 
-            <!-- ============================================================
-                 BLOCO: EQUIPAMENTOS (EXIBIDO SE HOUVER EQUIPAMENTOS NA OS)
-                 ============================================================ -->
             ${equipamentos.length > 0 ? `
               <div style="background: #e5e7eb; border: 1.5px solid #374151; border-bottom: none; padding: 3px 7px; font-weight: 800; font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.03em; line-height: 1.2;">
                 EQUIPAMENTOS VINCULADOS
@@ -3006,9 +2915,6 @@ NOTIFY pgrst, 'reload schema';</pre>
               </table>
             ` : ''}
 
-            <!-- ============================================================
-                 BLOCO: DETALHES DA OS (ESCOPO + DADOS DO SERVIÇO + PRODUTOS)
-                 ============================================================ -->
             <div style="background: #e5e7eb; border: 1.5px solid #374151; border-bottom: none; padding: 3px 7px; font-weight: 800; font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.03em; line-height: 1.2;">
               DETALHES DA OS
             </div>
@@ -3020,7 +2926,6 @@ NOTIFY pgrst, 'reload schema';</pre>
               </div>
             ` : ''}
 
-            <!-- SUBSEÇÃO: DADOS DO SERVIÇO -->
             <div style="background: #f3f4f6; border: 1.5px solid #374151; border-bottom: none; padding: 3px 7px; font-weight: 800; font-size: 10px; text-transform: uppercase; line-height: 1.2;">
               DADOS DO SERVIÇO
             </div>
@@ -3063,7 +2968,6 @@ NOTIFY pgrst, 'reload schema';</pre>
               </tbody>
             </table>
 
-            <!-- SUBSEÇÃO: DADOS DOS PRODUTOS -->
             <div style="background: #f3f4f6; border: 1.5px solid #374151; border-bottom: none; padding: 3px 7px; font-weight: 800; font-size: 10px; text-transform: uppercase; line-height: 1.2;">
               DADOS DOS PRODUTOS
             </div>
@@ -3098,9 +3002,6 @@ NOTIFY pgrst, 'reload schema';</pre>
               </tbody>
             </table>
 
-            <!-- ============================================================
-                 BLOCO: TOTAIS
-                 ============================================================ -->
             <div style="background: #e5e7eb; border: 1.5px solid #374151; border-bottom: none; padding: 3px 7px; font-weight: 800; font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.03em; line-height: 1.2;">
               TOTAIS
             </div>
@@ -3135,9 +3036,6 @@ NOTIFY pgrst, 'reload schema';</pre>
               </tbody>
             </table>
 
-            <!-- ============================================================
-                 ASSINATURAS
-                 ============================================================ -->
             <div style="display: flex; justify-content: space-between; gap: 40px; margin-top: 32px; text-align: center; font-size: 10.5px; line-height: 1.2;">
               <div style="flex: 1; border-top: 1px solid #111827; padding-top: 4px; font-weight: 600;">
                 ${escapeHTML(empNome)}
@@ -3177,7 +3075,6 @@ NOTIFY pgrst, 'reload schema';</pre>
           }
         }
 
-        // Fallback caso esteja offline ou html2pdf falhe
         showToast('Abrindo janela de impressão para salvar como PDF...', 'warning');
         const printArea = document.getElementById('printArea');
         printArea.innerHTML = htmlContent;
@@ -3203,9 +3100,6 @@ NOTIFY pgrst, 'reload schema';</pre>
         if (printArea) printArea.innerHTML = '';
       });
 
-      // ======================================================================
-      // 9. ABA CLIENTES (ORDEM ALFABÉTICA A-Z)
-      // ======================================================================
       function renderClientes() {
         const query = (document.getElementById('searchClientes').value || '').toLowerCase().trim();
         const sorted = [...state.clientes]
@@ -3300,9 +3194,6 @@ NOTIFY pgrst, 'reload schema';</pre>
         showToast('Cliente removido.', 'info');
       };
 
-      // ======================================================================
-      // 10. ABA SERVIÇOS (ORDEM ALFABÉTICA A-Z)
-      // ======================================================================
       function renderServicos() {
         const query = (document.getElementById('searchServicos').value || '').toLowerCase().trim();
         const sorted = [...state.servicos]
@@ -3376,9 +3267,6 @@ NOTIFY pgrst, 'reload schema';</pre>
         showToast('Serviço removido.', 'info');
       };
 
-      // ======================================================================
-      // 11. ABA PRODUTOS (ORDEM ALFABÉTICA A-Z)
-      // ======================================================================
       function renderProdutos() {
         const query = (document.getElementById('searchProdutos').value || '').toLowerCase().trim();
         const sorted = [...state.produtos]
@@ -3459,9 +3347,6 @@ NOTIFY pgrst, 'reload schema';</pre>
         showToast('Produto removido.', 'info');
       };
 
-      // ======================================================================
-      // 11.5 ABA FUNCIONÁRIOS (ORDEM ALFABÉTICA A-Z)
-      // ======================================================================
       function renderFuncionarios() {
         const query = (document.getElementById('searchFuncionarios').value || '').toLowerCase().trim();
         const sorted = [...state.funcionarios]
@@ -3550,9 +3435,6 @@ NOTIFY pgrst, 'reload schema';</pre>
         showToast('Funcionário removido.', 'info');
       };
 
-      // ======================================================================
-      // 12. ABA BACKUP E RESTAURAÇÃO + DADOS DEMO
-      // ======================================================================
       function updateBackupStats() {
         const el = document.getElementById('backupStatsSummary');
         el.innerHTML = `
@@ -3677,16 +3559,11 @@ NOTIFY pgrst, 'reload schema';</pre>
         showToast('Dados de demonstração carregados!', 'success');
       }
 
-      // ======================================================================
-      // 13. INICIALIZAÇÃO DE EVENTOS
-      // ======================================================================
       function bindEvents() {
-        // Navegação Sidebar
         document.querySelectorAll('#mainNav .sidebar-link').forEach((btn) => {
           btn.addEventListener('click', () => switchMainTab(btn.dataset.tab));
         });
 
-        // Menu Mobile
         document.getElementById('mobileMenuBtn').addEventListener('click', () => {
           document.getElementById('sidebar').classList.remove('-translate-x-full');
           document.getElementById('sidebarBackdrop').classList.remove('hidden');
@@ -3698,40 +3575,33 @@ NOTIFY pgrst, 'reload schema';</pre>
         document.getElementById('closeSidebarBtn').addEventListener('click', closeMobileMenu);
         document.getElementById('sidebarBackdrop').addEventListener('click', closeMobileMenu);
 
-        // Sub-abas de Ordens de Serviço
         document.querySelectorAll('.os-stage-btn').forEach((btn) => {
           btn.addEventListener('click', () => setOSStage(btn.dataset.osStage));
         });
 
-        // Buscas
         document.getElementById('searchOS').addEventListener('input', renderOrdens);
         document.getElementById('searchClientes').addEventListener('input', renderClientes);
         document.getElementById('searchServicos').addEventListener('input', renderServicos);
         document.getElementById('searchProdutos').addEventListener('input', renderProdutos);
         document.getElementById('searchFuncionarios').addEventListener('input', renderFuncionarios);
 
-        // Botões Flutuantes '+'
         document.getElementById('btnAddOS').addEventListener('click', openNewOSModal);
         document.getElementById('btnAddCliente').addEventListener('click', () => openClienteModal(null, false));
         document.getElementById('btnAddServico').addEventListener('click', () => openServicoModal(null, false));
         document.getElementById('btnAddProduto').addEventListener('click', () => openProdutoModal(null, false));
         document.getElementById('btnAddFuncionario').addEventListener('click', () => openFuncionarioModal(null, false));
 
-        // Abas Internas do Modal de OS
         document.querySelectorAll('.os-modal-tab-btn').forEach((btn) => {
           btn.addEventListener('click', () => switchOSModalTab(btn.dataset.osModalTab));
         });
 
-        // Atalhos de cadastro rápido dentro do Modal de OS
         document.getElementById('btnQuickNewCliente').addEventListener('click', () => openClienteModal(null, true));
         document.getElementById('btnQuickNewFuncionario').addEventListener('click', () => openFuncionarioModal(null, true));
         document.getElementById('btnQuickNewServico').addEventListener('click', () => openServicoModal(null, true));
         document.getElementById('btnQuickNewProduto').addEventListener('click', () => openProdutoModal(null, true));
 
-        // Mudança de cliente na OS atualiza sugestões de equipamentos anteriores
         document.getElementById('osClienteSelect').addEventListener('change', updatePreviousEquipmentsSuggestions);
 
-        // Controles de Desconto na OS
         document.getElementById('btnToggleDesconto').addEventListener('click', () => {
           document.getElementById('descontoControlBox').classList.toggle('hidden');
         });
@@ -3742,7 +3612,6 @@ NOTIFY pgrst, 'reload schema';</pre>
           recalculateOSFinancials();
         });
 
-        // Botões ADICIONAR SERVIÇO e ADICIONAR PRODUTO na aba ITENS da OS
         document.getElementById('btnOpenAddServicoToOS').addEventListener('click', () => {
           populateOSSelects();
           document.getElementById('selectorProdutoBox').classList.add('hidden');
@@ -3755,7 +3624,6 @@ NOTIFY pgrst, 'reload schema';</pre>
           document.getElementById('selectorProdutoBox').classList.toggle('hidden');
         });
 
-        // Atualizar preço sugerido ao trocar serviço/produto no select
         document.getElementById('selectServicoForOS').addEventListener('change', (e) => {
           const s = state.servicos.find((x) => x.id === e.target.value);
           if (s) document.getElementById('priceServicoForOS').value = s.preco;
@@ -3766,7 +3634,6 @@ NOTIFY pgrst, 'reload schema';</pre>
           if (p) document.getElementById('priceProdutoForOS').value = p.preco;
         });
 
-        // Confirmar inclusão de Serviço na OS
         document.getElementById('btnConfirmAddServicoOS').addEventListener('click', () => {
           const id = document.getElementById('selectServicoForOS').value;
           const serv = state.servicos.find((x) => x.id === id);
@@ -3790,7 +3657,6 @@ NOTIFY pgrst, 'reload schema';</pre>
           showToast('Serviço incluído na OS!', 'success');
         });
 
-        // Confirmar inclusão de Produto na OS
         document.getElementById('btnConfirmAddProdutoOS').addEventListener('click', () => {
           const id = document.getElementById('selectProdutoForOS').value;
           const prod = state.produtos.find((x) => x.id === id);
@@ -3813,7 +3679,6 @@ NOTIFY pgrst, 'reload schema';</pre>
           showToast('Produto incluído na OS!', 'success');
         });
 
-        // Adicionar Equipamento à OS
         document.getElementById('btnAddEquipamentoToOS').addEventListener('click', () => {
           const nome = document.getElementById('eqNomeInput').value.trim();
           if (!nome) {
@@ -3839,7 +3704,6 @@ NOTIFY pgrst, 'reload schema';</pre>
           showToast('Equipamento vinculado à OS!', 'success');
         });
 
-        // Salvar, Baixar PDF e Imprimir no Modal de OS
         document.getElementById('btnSaveOS').addEventListener('click', saveCurrentOS);
 
         const buildDraftPreviewOS = () => {
@@ -3873,7 +3737,6 @@ NOTIFY pgrst, 'reload schema';</pre>
           window.print();
         });
 
-        // Máscaras nos inputs de Cliente
         document.getElementById('clienteDocInput').addEventListener('input', (e) => {
           e.target.value = maskCpfCnpj(e.target.value);
         });
@@ -3881,7 +3744,6 @@ NOTIFY pgrst, 'reload schema';</pre>
           e.target.value = maskPhone(e.target.value);
         });
 
-        // Submit Form Cliente
         document.getElementById('formCliente').addEventListener('submit', (e) => {
           e.preventDefault();
           const id = document.getElementById('clienteIdInput').value || generateId('cli');
@@ -3916,7 +3778,6 @@ NOTIFY pgrst, 'reload schema';</pre>
           quickCallbackContext = null;
         });
 
-        // Submit Form Serviço
         document.getElementById('formServico').addEventListener('submit', (e) => {
           e.preventDefault();
           const id = document.getElementById('servicoIdInput').value || generateId('srv');
@@ -3945,7 +3806,6 @@ NOTIFY pgrst, 'reload schema';</pre>
           quickCallbackContext = null;
         });
 
-        // Submit Form Produto
         document.getElementById('formProduto').addEventListener('submit', (e) => {
           e.preventDefault();
           const id = document.getElementById('produtoIdInput').value || generateId('prd');
@@ -3976,7 +3836,6 @@ NOTIFY pgrst, 'reload schema';</pre>
           quickCallbackContext = null;
         });
 
-        // Máscaras e Submit Form Funcionário
         document.getElementById('funcionarioCpfInput').addEventListener('input', (e) => {
           e.target.value = maskCpfCnpj(e.target.value);
         });
@@ -4013,7 +3872,6 @@ NOTIFY pgrst, 'reload schema';</pre>
           quickCallbackContext = null;
         });
 
-        // Backup & Restauração
         document.getElementById('btnExportBackup').addEventListener('click', exportBackupJSON);
 
         document.getElementById('inputRestoreFile').addEventListener('change', (e) => {
@@ -4061,7 +3919,12 @@ NOTIFY pgrst, 'reload schema';</pre>
           state.servicos = pendingRestoreData.servicos || [];
           state.funcionarios = pendingRestoreData.funcionarios || [];
           if (pendingRestoreData.config) {
-            state.config = { ...state.config, ...pendingRestoreData.config };
+            state.config = {
+              ...state.config,
+              ...pendingRestoreData.config,
+              sbUrl: EMBEDDED_SUPABASE_URL,
+              sbKey: EMBEDDED_SUPABASE_KEY
+            };
             applyTheme(state.config.theme);
           }
 
@@ -4099,7 +3962,6 @@ NOTIFY pgrst, 'reload schema';</pre>
           showToast('Todos os dados locais foram limpos.', 'info');
         });
 
-        // Configuração: Troca de Temas (5 modelos)
         document.querySelectorAll('.theme-card').forEach((card) => {
           card.addEventListener('click', () => {
             applyTheme(card.dataset.setTheme);
@@ -4108,7 +3970,6 @@ NOTIFY pgrst, 'reload schema';</pre>
           });
         });
 
-        // Configuração: Identidade da Empresa e Logo no Cabeçalho do PDF
         document.getElementById('empDocInput').addEventListener('input', (e) => {
           e.target.value = maskCpfCnpj(e.target.value);
         });
@@ -4156,7 +4017,6 @@ NOTIFY pgrst, 'reload schema';</pre>
           showToast('Dados da empresa salvos para o cabeçalho do PDF!', 'success');
         });
 
-        // Configuração: Supabase
         document.getElementById('sbAutoSync').addEventListener('change', (e) => {
           state.config.sbAutoSync = e.target.checked;
           saveState(false);
@@ -4167,9 +4027,11 @@ NOTIFY pgrst, 'reload schema';</pre>
         });
 
         document.getElementById('btnSaveSbConfig').addEventListener('click', async () => {
-          state.config.sbUrl = document.getElementById('sbUrl').value.trim();
-          state.config.sbKey = document.getElementById('sbKey').value.trim();
+          state.config.sbUrl = document.getElementById('sbUrl').value.trim() || EMBEDDED_SUPABASE_URL;
+          state.config.sbKey = document.getElementById('sbKey').value.trim() || EMBEDDED_SUPABASE_KEY;
           state.config.sbAutoSync = document.getElementById('sbAutoSync').checked;
+          supabaseClient = null;
+          authListenerBound = false;
           saveState(false);
           initSupabaseClient();
           showToast('Credenciais salvas! Sincronizando com Supabase...', 'success');
@@ -4180,15 +4042,14 @@ NOTIFY pgrst, 'reload schema';</pre>
         });
 
         document.getElementById('btnTestSb').addEventListener('click', () => {
-          state.config.sbUrl = document.getElementById('sbUrl').value.trim();
-          state.config.sbKey = document.getElementById('sbKey').value.trim();
+          state.config.sbUrl = document.getElementById('sbUrl').value.trim() || EMBEDDED_SUPABASE_URL;
+          state.config.sbKey = document.getElementById('sbKey').value.trim() || EMBEDDED_SUPABASE_KEY;
           testSupabaseConnection();
         });
 
         document.getElementById('btnPushSb').addEventListener('click', () => pushToSupabase(false));
         document.getElementById('btnPullSb').addEventListener('click', () => pullFromSupabase(false));
 
-        // Auto-save online enquanto digita dentro da Ordem de Serviço em edição
         const autoSaveOpenOSDraft = () => {
           if (!activeOSDraft || !activeOSDraft.id) return;
           const clienteId = document.getElementById('osClienteSelect').value;
@@ -4235,7 +4096,6 @@ NOTIFY pgrst, 'reload schema';</pre>
           document.getElementById(fieldId).addEventListener('change', autoSaveOpenOSDraft);
         });
 
-        // Auto-save online ao digitar dados da Empresa
         ['empNomeInput', 'empResponsavelInput', 'empDocInput', 'empTelefoneInput', 'empEmailInput', 'empCidadeUfInput', 'empEnderecoInput'].forEach((fieldId) => {
           document.getElementById(fieldId).addEventListener('input', () => {
             state.config.empresa = {
@@ -4252,7 +4112,6 @@ NOTIFY pgrst, 'reload schema';</pre>
           });
         });
 
-        // Copiar SQL para Área de Transferência
         document.getElementById('btnCopySQL').addEventListener('click', () => {
           const sqlText = document.getElementById('supabaseSqlCode').textContent;
           const textarea = document.createElement('textarea');
@@ -4269,6 +4128,21 @@ NOTIFY pgrst, 'reload schema';</pre>
           }
           textarea.remove();
         });
+
+        document.addEventListener('visibilitychange', async () => {
+          if (document.visibilityState === 'visible') {
+            const nowDayKey = getLocalDayKey();
+            const dayChanged = nowDayKey !== lastKnownDayKey;
+            lastKnownDayKey = nowDayKey;
+            await ensureSupabaseSessionAlive();
+            if (state.config.sbAutoSync && !isSyncingNow && !activeOSDraft) {
+              await pullFromSupabase(true);
+              if (dayChanged) {
+                showToast('Novo dia detectado: sessão e sincronização renovadas.', 'info');
+              }
+            }
+          }
+        });
       }
 
       function renderAll() {
@@ -4280,17 +4154,13 @@ NOTIFY pgrst, 'reload schema';</pre>
         renderFuncionarios();
       }
 
-      // ======================================================================
-      // 14. BOOTSTRAP DA APLICAÇÃO
-      // ======================================================================
       window.addEventListener('DOMContentLoaded', async () => {
         loadState();
         applyTheme(state.config.theme);
         populateEmpresaConfigUI();
 
-        // Preencher campos de configuração do Supabase
-        document.getElementById('sbUrl').value = state.config.sbUrl || '';
-        document.getElementById('sbKey').value = state.config.sbKey || '';
+        document.getElementById('sbUrl').value = state.config.sbUrl || EMBEDDED_SUPABASE_URL;
+        document.getElementById('sbKey').value = state.config.sbKey || EMBEDDED_SUPABASE_KEY;
         document.getElementById('sbAutoSync').checked = Boolean(state.config.sbAutoSync);
         initSupabaseClient();
 
@@ -4298,19 +4168,34 @@ NOTIFY pgrst, 'reload schema';</pre>
         renderAll();
         if (window.lucide) lucide.createIcons();
 
-        // Sincronização automática ao abrir o app (baixa alterações da nuvem)
         if (state.config.sbAutoSync && state.config.sbUrl && state.config.sbKey) {
           await pullFromSupabase(true);
         }
 
-        // Sincronização periódica silenciosa a cada 25 segundos quando a aba está visível
-        setInterval(() => {
+        setInterval(async () => {
+          const nowDayKey = getLocalDayKey();
+          const dayChanged = nowDayKey !== lastKnownDayKey;
+          if (dayChanged) lastKnownDayKey = nowDayKey;
+
           if (document.visibilityState === 'visible' && state.config.sbAutoSync && state.config.sbUrl && state.config.sbKey && !isSyncingNow && !activeOSDraft) {
-            pullFromSupabase(true);
+            await ensureSupabaseSessionAlive();
+            await pullFromSupabase(true);
           }
         }, 25000);
       });
     })();
+  </script>
+
+  <!-- Registro do Service Worker (PWA) -->
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker
+          .register('./sw.js')
+          .then((reg) => console.log('GestorOS PWA registrado:', reg.scope))
+          .catch((err) => console.warn('Erro ao registrar Service Worker:', err));
+      });
+    }
   </script>
 </body>
 </html>

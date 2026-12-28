@@ -1,0 +1,26 @@
+{
+  "name": "GestorOS — Sistema Interno de Ordens de Serviço",
+  "short_name": "GestorOS",
+  "description": "Sistema interno para controle de Ordens de Serviço, clientes, produtos, serviços e técnicos.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#0f172a",
+  "theme_color": "#2563eb",
+  "lang": "pt-BR",
+  "icons": [
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
